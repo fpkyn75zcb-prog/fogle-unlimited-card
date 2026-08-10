@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Fogle Unlimited — Software, AI, automation and digital solutions.">
+
+<title>Fogle Unlimited | Anzio Fogle</title>
+
+<style>
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Arial,sans-serif;
+background:#000;
+color:#fff;
+}
+
+.page{
+max-width:760px;
+margin:auto;
+padding:18px;
+}
+
+.card{
+background:linear-gradient(145deg,#191919,#050505);
+border:1px solid #292929;
+border-radius:32px;
+padding:30px 22px;
+box-shadow:0 25px 80px #000;
+}
+
+.logo{
+width:78px;
+height:78px;
+border-radius:24px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:800;
+background:#fff;
+color:#000;
+margin-bottom:20px;
+}
+
+.badge{
+display:inline-block;
+padding:7px 12px;
+border-radius:20px;
+background:#222;
+border:1px solid #333;
+font-size:12px;
+color:#bbb;
+}
+
+h1{
+font-size:42px;
+line-height:1;
+margin:15px 0 8px;
+letter-spacing:-2px;
+}
+
+h2{
+font-size:25px;
+margin-top:40px;
+}
+
+p{
+color:#aaa;
+line-height:1.6;
+}
+
+.name{
+font-size:18px;
+color:#fff;
+font-weight:600;
+}
+
+.location{
+color:#888;
+}
+
+.buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-top:24px;
+}
+
+.btn{
+display:block;
+padding:15px;
+border-radius:16px;
+text-align:center;
+text-decoration:none;
+font-weight:600;
+background:#fff;
+color:#000;
+}
+
+.btn.dark{
+background:#222;
+color:#fff;
+border:1px solid #333;
+}
+
+.service-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.service{
+padding:18px;
+background:#151515;
+border:1px solid #292929;
+border-radius:20px;
+}
+
+.service strong{
+display:block;
+margin-bottom:7px;
+}
+
+.service span{
+font-size:13px;
+color:#888;
+line-height:1.4;
+}
+
+form{
+margin-top:20px;
+}
+
+input,textarea,select{
+width:100%;
+padding:15px;
+margin-bottom:10px;
+border-radius:14px;
+border:1px solid #333;
+background:#111;
+color:#fff;
+font-size:16px;
+outline:none;
+}
+
+textarea{
+min-height:130px;
+resize:vertical;
+}
+
+.submit{
+width:100%;
+padding:16px;
+border:0;
+border-radius:16px;
+background:#fff;
+color:#000;
+font-size:16px;
+font-weight:700;
+}
+
+.footer{
+text-align:center;
+padding:30px 10px 10px;
+color:#666;
+font-size:12px;
+}
+
+@media(max-width:520px){
+h1{font-size:36px}
+.buttons,.service-grid{grid-template-columns:1fr}
+.card{padding:24px 18px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<div class="card">
+
+<div class="logo">FU</div>
+
+<span class="badge">FOGLE UNLIMITED • EST. 2020</span>
+
+<h1>Fogle Unlimited</h1>
+
+<div class="name">Anzio Fogle</div>
+
+<div class="location">Dallas, Texas</div>
+
+<p>
+Digital solutions built around software, artificial intelligence,
+automation and modern workflows.
+</p>
+
+<div class="buttons">
+
+<a class="btn" href="#services">Our Services</a>
+
+<a class="btn dark" href="#request">Request Work</a>
+
+</div>
+
+
+<h2 id="services">What We Do</h2>
+
+<div class="service-grid">
+
+<div class="service">
+<strong>AI Agents</strong>
+<span>Custom AI assistants, agents and intelligent digital systems.</span>
+</div>
+
+<div class="service">
+<strong>Automation</strong>
+<span>Automate repetitive business tasks and processes.</span>
+</div>
+
+<div class="service">
+<strong>Workflows</strong>
+<span>Connect tools and create streamlined business workflows.</span>
+</div>
+
+<div class="service">
+<strong>Siri Shortcuts</strong>
+<span>Build useful mobile shortcuts and voice-triggered actions.</span>
+</div>
+
+<div class="service">
+<strong>Software</strong>
+<span>Web applications, dashboards, portals and digital tools.</span>
+</div>
+
+<div class="service">
+<strong>Business Systems</strong>
+<span>Digital systems designed around how your business operates.</span>
+</div>
+
+<div class="service">
+<strong>NFC Solutions</strong>
+<span>Smart NFC cards, digital profiles and tap-to-connect systems.</span>
+</div>
+
+<div class="service">
+<strong>Digital Operations</strong>
+<span>Tools that help businesses organize, communicate and operate.</span>
+</div>
+
+</div>
+
+
+<h2>Work With Us</h2>
+
+<p>
+Have a project, business problem or idea?
+Send us the details and we'll review the request.
+</p>
+
+<div id="request">
+
+<form id="requestForm">
+
+<input id="customerName" placeholder="Your name" required>
+
+<input id="customerContact" placeholder="Email or phone" required>
+
+<select id="service" required>
+
+<option value="">What do you need?</option>
+
+<option>AI Agent</option>
+<option>Automation</option>
+<option>Software</option>
+<option>Workflow</option>
+<option>Siri Shortcut</option>
+<option>NFC Solution</option>
+<option>Business System</option>
+<option>Other</option>
+
+</select>
+
+<textarea id="details" placeholder="Tell us what you need..." required></textarea>
+
+<button class="submit" type="submit">
+Submit Work Request
+</button>
+
+</form>
+
+</div>
+
+
+<h2>Connect</h2>
+
+<div class="buttons">
+
+<a class="btn" href="tel:2146319007">Call 214-631-9007</a>
+
+<a class="btn dark" href="mailto:anziofogle@gmail.com">Email Us</a>
+
+</div>
+
+
+<div class="footer">
+
+Fogle Unlimited<br>
+Founded 2020 • Dallas, Texas<br>
+214-631-9007 • anziofogle@gmail.com
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+document.getElementById("requestForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const name=document.getElementById("customerName").value;
+
+const contact=document.getElementById("customerContact").value;
+
+const service=document.getElementById("service").value;
+
+const details=document.getElementById("details").value;
+
+const subject=encodeURIComponent(
+"Fogle Unlimited Work Request"
+);
+
+const body=encodeURIComponent(
+"Name: "+name+
+"\nContact: "+contact+
+"\nService: "+service+
+"\n\nRequest:\n"+details
+);
+
+window.location.href=
+"mailto:anziofogle@gmail.com?subject="+subject+"&body="+body;
+
+});
+
+</script>
+
+</body>
+</html>

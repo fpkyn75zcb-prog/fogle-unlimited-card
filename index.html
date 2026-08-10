@@ -266,13 +266,13 @@ Send us the details and we'll review the request.
 
 <div id="request">
 
-<form id="requestForm">
+<form id="requestForm" action="https://formgrid.dev/api/f/fi7ny2jk" method="POST">
 
-<input id="customerName" placeholder="Your name" required>
+<input id="customerName" name="name" placeholder="Your name" required>
 
-<input id="customerContact" placeholder="Email or phone" required>
+<input id="customerContact" name="contact" placeholder="Email or phone" required>
 
-<select id="service" required>
+<select id="service" name="service" required>
 
 <option value="">What do you need?</option>
 
@@ -287,7 +287,7 @@ Send us the details and we'll review the request.
 
 </select>
 
-<textarea id="details" placeholder="Tell us what you need..." required></textarea>
+<textarea id="details" name="details" placeholder="Tell us what you need..." required></textarea>
 
 <button class="submit" type="submit">
 Submit Work Request
@@ -320,39 +320,6 @@ Founded 2020 • Dallas, Texas<br>
 </div>
 
 </div>
-
-
-<script>
-
-document.getElementById("requestForm").addEventListener("submit",function(e){
-
-e.preventDefault();
-
-const name=document.getElementById("customerName").value;
-
-const contact=document.getElementById("customerContact").value;
-
-const service=document.getElementById("service").value;
-
-const details=document.getElementById("details").value;
-
-const subject=encodeURIComponent(
-"Fogle Unlimited Work Request"
-);
-
-const body=encodeURIComponent(
-"Name: "+name+
-"\nContact: "+contact+
-"\nService: "+service+
-"\n\nRequest:\n"+details
-);
-
-window.location.href=
-"mailto:anziofogle@gmail.com?subject="+subject+"&body="+body;
-
-});
-
-</script>
 
 </body>
 </html>

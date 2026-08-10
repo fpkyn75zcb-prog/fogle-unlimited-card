@@ -165,6 +165,66 @@ font-size:16px;
 font-weight:700;
 }
 
+.faq{
+margin-top:20px;
+}
+
+.faq-item{
+border:1px solid #292929;
+border-radius:18px;
+background:#151515;
+margin-bottom:10px;
+overflow:hidden;
+}
+
+.faq-question{
+width:100%;
+padding:17px 18px;
+border:0;
+background:transparent;
+color:#fff;
+font:inherit;
+font-weight:600;
+text-align:left;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.faq-question span:last-child{
+color:#888;
+font-size:20px;
+line-height:1;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:max-height .25s ease,padding .25s ease;
+padding:0 18px;
+}
+
+.faq-answer p{
+margin:0;
+padding-bottom:0;
+font-size:14px;
+}
+
+.faq-item.open .faq-answer{
+max-height:180px;
+padding:0 18px 17px;
+}
+
+.share-status{
+text-align:center;
+color:#888;
+font-size:12px;
+margin-top:10px;
+min-height:18px;
+}
+
 .footer{
 text-align:center;
 padding:30px 10px 10px;
@@ -208,6 +268,16 @@ automation and modern workflows.
 <a class="btn dark" href="#request">Request Work</a>
 
 </div>
+
+<div class="buttons">
+
+<button class="btn" id="shareButton" type="button">Share Fogle Unlimited</button>
+
+<a class="btn dark" href="#faq">FAQ</a>
+
+</div>
+
+<div class="share-status" id="shareStatus" aria-live="polite"></div>
 
 
 <h2 id="services">What We Do</h2>
@@ -298,6 +368,48 @@ Submit Work Request
 </div>
 
 
+<h2 id="faq">Frequently Asked Questions</h2>
+
+<div class="faq">
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>What does Fogle Unlimited do?</span><span>+</span></button>
+<div class="faq-answer"><p>Fogle Unlimited provides digital solutions including AI agents, automation, software, workflows, Siri Shortcuts, NFC solutions, business systems and digital operations tools.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>Can you build a custom AI assistant?</span><span>+</span></button>
+<div class="faq-answer"><p>Yes. We can build custom AI assistants and agents around a specific business need, workflow or task.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>Can you automate business tasks?</span><span>+</span></button>
+<div class="faq-answer"><p>Yes. We can build automation for repetitive business tasks and connect tools into streamlined workflows.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>Can you build software for my business?</span><span>+</span></button>
+<div class="faq-answer"><p>Yes. Our listed software services include web applications, dashboards, portals and other digital tools built around a business need.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>Do you work with NFC?</span><span>+</span></button>
+<div class="faq-answer"><p>Yes. We provide NFC solutions such as smart NFC cards, digital profiles and tap-to-connect systems.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>How do I request work?</span><span>+</span></button>
+<div class="faq-answer"><p>Use the Work Request form on this card. Tell us your contact information, the service you need and what you want done.</p></div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question" type="button"><span>Do you provide a service that is not listed?</span><span>+</span></button>
+<div class="faq-answer"><p>Use the Work Request form and choose Other. Describe what you need so Fogle Unlimited can review the request.</p></div>
+</div>
+
+</div>
+
+
 <h2>Connect</h2>
 
 <div class="buttons">
@@ -320,6 +432,52 @@ Founded 2020 • Dallas, Texas<br>
 </div>
 
 </div>
+
+<script>
+const shareButton=document.getElementById("shareButton");
+const shareStatus=document.getElementById("shareStatus");
+
+shareButton.addEventListener("click",async function(){
+const shareData={
+title:"Fogle Unlimited",
+text:"Fogle Unlimited — Software, AI, automation and digital solutions.",
+url:window.location.href
+};
+
+try{
+if(navigator.share){
+await navigator.share(shareData);
+shareStatus.textContent="Share menu opened.";
+}else if(navigator.clipboard){
+await navigator.clipboard.writeText(window.location.href);
+shareStatus.textContent="Link copied. You can paste it anywhere.";
+}else{
+shareStatus.textContent=window.location.href;
+}
+}catch(error){
+if(error.name!=="AbortError"){
+shareStatus.textContent="Share was not completed.";
+}
+}
+});
+
+document.querySelectorAll(".faq-question").forEach(function(button){
+button.addEventListener("click",function(){
+const item=button.parentElement;
+const isOpen=item.classList.contains("open");
+
+document.querySelectorAll(".faq-item.open").forEach(function(openItem){
+openItem.classList.remove("open");
+openItem.querySelector(".faq-question span:last-child").textContent="+";
+});
+
+if(!isOpen){
+item.classList.add("open");
+button.querySelector("span:last-child").textContent="−";
+}
+});
+});
+</script>
 
 </body>
 </html>
